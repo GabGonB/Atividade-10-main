@@ -1,0 +1,20 @@
+// Cores, espaçamentos, fontes, tamanhos
+$cor-primaria: #0b0c10;
+$cor-secundaria: #66fcf1;
+$cor-banner-1: #66fcf1;
+$cor-banner-2: #1f2833;
+$cor-fundo-claro: #fafafa;
+$cor-texto-claro: #333;
+$cor-fundo-escuro: #121212;
+$cor-cartao: #fff;
+$cor-sombra: rgba(0,0,0,0.1);
+
+$fonte-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$tamanho-base: 16px;
+
+$espacamento: 1rem; // base para mixins
+$max-largura: 1200px;
+$container-largura: 90%;
+
+$radius-card: 1rem;
+$radius-input: .5rem;

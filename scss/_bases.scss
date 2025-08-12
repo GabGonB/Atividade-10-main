@@ -1,0 +1,32 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+/* Reset e base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: $tamanho-base;
+}
+
+body {
+  font-family: $fonte-base;
+  line-height: 1.6;
+  background-color: $cor-fundo-claro;
+  color: $cor-texto-claro;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Container utilitário */
+.container {
+  width: $container-largura;
+  max-width: $max-largura;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}

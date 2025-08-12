@@ -1,0 +1,27 @@
+@use 'sass:math';
+@use 'variaveis' as v;
+
+// Mixin: espaçamento padrão (multiplica unidade base)
+@mixin spacing($multiplier: 1) {
+  margin: math.div($multiplier * v.$espacamento, 1);
+  padding: math.div($multiplier * v.$espacamento, 1);
+}
+
+// Mixin: botão básico (reutilizável)
+@mixin button-basic($bg: v.$cor-primaria, $color: #fff) {
+  background-color: $bg;
+  color: $color;
+  padding: 0.75rem;
+  border: none;
+  border-radius: v.$radius-input;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+  &:hover { background-color: mix($bg, v.$cor-secundaria, 20%); }
+}
+
+// Exemplo: caixa com sombra padrão
+@mixin card($radius: v.$radius-card, $sombra: v.$cor-sombra) {
+  border-radius: $radius;
+  box-shadow: 0 2px 6px $sombra;
+}

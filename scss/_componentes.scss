@@ -1,0 +1,67 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+/* Serviços grid */
+.servicos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Card de serviço (BEM: bloco = servico) */
+.servico {
+  background-color: $cor-cartao;
+  padding: 2rem;
+  border-radius: $radius-card;
+  @include card();
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  &__titulo {
+    color: $cor-primaria;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Depoimento */
+.depoimento {
+  background: #eaeaea;
+  padding: 1rem 1.5rem;
+  border-left: 5px solid $cor-secundaria;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+/* Formulário e inputs */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+input, textarea {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: $radius-input;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+/* Botões - utilizando o mixin */
+button {
+  @include button-basic($cor-primaria, #fff);
+}
+
+button:hover { background-color: #45a29e; } // exceção visual, ok deixar aqui
+
+/* Ajustes para dark-mode nos componentes */
+body.dark-mode {
+  .servico { background-color: #1e1e1e; color: #f0f0f0; }
+  .depoimento { background-color: #2a2a2a; color: #f0f0f0; border-left-color: $cor-secundaria; }
+}

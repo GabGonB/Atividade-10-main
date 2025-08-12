@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agência Criativa Web</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__container">
+      <h1 class="header__logo">Agência Criativa Web</h1>
+      <nav class="header__nav">
+        <ul class="header__menu">
+          <li><a href="#home" class="header__link">Home</a></li>
+          <li><a href="#sobre" class="header__link">Sobre Nós</a></li>
+          <li><a href="#servicos" class="header__link">Serviços</a></li>
+          <li><a href="#depoimentos" class="header__link">Depoimentos</a></li>
+          <li><a href="#contato" class="header__link">Contato</a></li>
+        </ul>
+        <button class="header__hamburguer">☰</button>
+        <button class="header__theme-toggle" id="theme-toggle">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="banner">
+    <div class="container banner__content">
+      <h2 class="banner__title">Bem-vindo à Agência Criativa Web</h2>
+      <p class="banner__text">Transformamos ideias em experiências digitais incríveis. Seu sucesso online começa aqui!</p>
+    </div>
+  </section>
+
+  <section id="sobre" class="section section--sobre">
+    <div class="container">
+      <h2 class="section__title">Sobre Nós</h2>
+      <p class="section__text">Somos uma agência apaixonada por criatividade, inovação e resultados. Valorizamos transparência, colaboração e excelência em tudo o que fazemos.</p>
+    </div>
+  </section>
+
+  <section id="servicos" class="section section--servicos">
+    <div class="container">
+      <h2 class="section__title">Nossos Serviços</h2>
+      <div class="servicos__grid">
+        <div class="servico">
+          <h3 class="servico__titulo">🖌️ Design Gráfico</h3>
+          <p class="servico__descricao">Criamos peças visuais impactantes e alinhadas à identidade da sua marca.</p>
+        </div>
+        <div class="servico">
+          <h3 class="servico__titulo">💻 Desenvolvimento Web</h3>
+          <p class="servico__descricao">Sites modernos, responsivos e otimizados para performance e usabilidade.</p>
+        </div>
+        <div class="servico">
+          <h3 class="servico__titulo">🎨 Branding e Identidade Visual</h3>
+          <p class="servico__descricao">Identidades visuais completas com logotipo, cores, tipografia e mais.</p>
+        </div>
+        <div class="servico">
+          <h3 class="servico__titulo">📣 Marketing Digital</h3>
+          <p class="servico__descricao">Gerenciamento de redes sociais, tráfego pago, SEO e e-mail marketing.</p>
+        </div>
+        <div class="servico">
+          <h3 class="servico__titulo">📊 Consultoria Estratégica</h3>
+          <p class="servico__descricao">Análises de mercado, posicionamento e planejamento estratégico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" class="section section--depoimentos">
+    <div class="container">
+      <h2 class="section__title">O que dizem nossos clientes</h2>
+      <blockquote class="depoimento">"A Agência Criativa Web elevou a presença digital da minha empresa a outro nível!" - João Silva</blockquote>
+      <blockquote class="depoimento">"Profissionais dedicados e criativos. Recomendo fortemente!" - Maria Oliveira</blockquote>
+      <blockquote class="depoimento">"Superaram todas as expectativas. Trabalho impecável!" - Carlos Santos</blockquote>
+    </div>
+  </section>
+
+  <section id="contato" class="section section--contato">
+    <div class="container">
+      <h2 class="section__title">Contato</h2>
+      <p>Endereço: Rua da Criatividade, 123 - São Paulo, SP</p>
+      <p>Telefone: (11) 91234-5678</p>
+      <p>Email: contato@criativaweb.com.br</p>
+
+      <form class="form">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" />
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem"></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.querySelector('.header__hamburguer');
+    const menu = document.querySelector('.header__menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('ativo');
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+  </script>
+</body>
+</html>

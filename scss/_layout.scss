@@ -1,0 +1,104 @@
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+/* Header */
+.header {
+  background-color: $cor-primaria;
+  color: #fff;
+  padding: 1.5rem 0;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  &__logo { font-size: 1.8rem; }
+
+  &__menu {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  &__link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    &:hover { color: $cor-secundaria; }
+  }
+
+  &__hamburguer {
+    display: none;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    color: #fff;
+  }
+
+  &__theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    margin-left: 1rem;
+    cursor: pointer;
+    color: #fff;
+  }
+}
+
+/* Banner */
+.banner {
+  background: linear-gradient(135deg, $cor-banner-1, $cor-banner-2);
+  color: #fff;
+  padding: 5rem 0;
+  animation: fadeIn 1s ease-in;
+
+  &__title { font-size: 2.5rem; }
+  &__text { font-size: 1.2rem; margin-top: 1rem; }
+}
+
+/* Section base */
+.section {
+  padding: 4rem 0;
+  animation: fadeInUp 1s ease;
+
+  &__title { font-size: 2rem; margin-bottom: 1.5rem; }
+  &__text { font-size: 1.1rem; }
+}
+
+/* Responsividade (mobile menu) */
+@media (max-width: 768px) {
+  .header__menu {
+    display: none;
+    flex-direction: column;
+    background-color: $cor-primaria;
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    padding: 1rem;
+    border-radius: .5rem;
+  }
+
+  .header__menu.ativo { display: flex; }
+  .header__hamburguer { display: block; }
+  .header__container { flex-direction: column; align-items: flex-start; }
+}
+
+/* Keyframes */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dark mode utility */
+body.dark-mode {
+  background-color: $cor-fundo-escuro;
+  color: #f0f0f0;
+}
+
+body.dark-mode .header { background-color: #1e1e1e; }
+body.dark-mode .header__link { color: #f0f0f0; }
+body.dark-mode .header__link:hover { color: $cor-secundaria; }
